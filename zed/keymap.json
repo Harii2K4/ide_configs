@@ -1,33 +1,28 @@
-// Zed keymap
-//
-// For information on binding keys, see the Zed
-// documentation: https://zed.dev/docs/key-bindings
-//
-// To see the default key bindings run `zed: open default keymap`
-// from the command palette.
 [
   {
     "context": "Workspace",
     "bindings": {
-      // "shift shift": "file_finder::Toggle"
+      "ctrl-p": "file_finder::Toggle",
+      "alt-e": "tab_switcher::Toggle",
+      "alt-t": "terminal_panel::ToggleFocus",
     },
   },
+  
   {
     "context": "Editor && vim_mode == insert",
     "bindings": {
-      // "j k": "vim::NormalBefore"
+      "alt-h": ["workspace::SendKeystrokes", "left"],
+      "alt-j": ["workspace::SendKeystrokes", "down"],
+      "alt-k": ["workspace::SendKeystrokes", "up"],
+      "alt-l": ["workspace::SendKeystrokes", "right"],
+      "alt-space": "editor::ShowSignatureHelp",
+      "ctrl-s": null
     },
   },
   {
-    "context": "((VimControl && !menu) || (!Editor && !Terminal))",
+    "context": "VimControl && !menu",
     "bindings": {
-      "alt-p": "vim::GoToTab"
-    }
-  },
-  {
-    "context": "((VimControl && !menu) || (!Editor && !Terminal))",
-    "bindings": {
-      "alt-n": "vim::GoToTab"
+      "ctrl-a": "editor::ToggleCodeActions"
     }
   },
   {
@@ -39,142 +34,79 @@
   {
     "context": "Pane",
     "bindings": {
-      "alt-h": [
-        "pane::ActivateItem",
-        0
-      ]
+      "alt-h": ["pane::ActivateItem", 0]
     }
   },
   {
     "context": "Pane",
     "bindings": {
-      "alt-j": [
-        "pane::ActivateItem",
-        1
-      ]
+      "alt-j": ["pane::ActivateItem", 1]
     }
   },
   {
     "context": "Pane",
     "bindings": {
-      "alt-k": [
-        "pane::ActivateItem",
-        2
-      ]
+      "alt-k": ["pane::ActivateItem", 2]
     }
   },
   {
     "context": "Pane",
     "bindings": {
-      "alt-l": [
-        "pane::ActivateItem",
-        3
-      ]
-    }
-  },
-  {
-    "context": "Workspace",
-    "bindings": {
-      "space p v": "project_panel::ToggleFocus"
+      "alt-l": ["pane::ActivateItem", 3]
     }
   },
   {
     "context": "Editor && vim_mode == normal && !menu",
     "bindings": {
-      "space y": [
-        "workspace::SendKeystrokes",
-        "\" + y"
-      ],
-      "space shift-y": [
-        "workspace::SendKeystrokes",
-        "\" + shift-y"
-      ],
-      "space d": [
-        "workspace::SendKeystrokes",
-        "\" _ d"
-      ],
-      "space d d": [
-        "workspace::SendKeystrokes",
-        "\" _ d d"
-      ],
-      "shift-j": [
-        "workspace::SendKeystrokes",
-        "m z shift-j ` z"
-      ],
-      "alt-w": [
-        "workspace::SendKeystrokes",
-        "ctrl-w"
-      ],
-      "alt-d": [
-        "workspace::SendKeystrokes",
-        "ctrl-d z z"
-      ],
-      "alt-u": [
-        "workspace::SendKeystrokes",
-        "ctrl-u z z"
-      ],
-      "alt-o": [
-        "workspace::SendKeystrokes",
-        "ctrl-o"
-      ],
-      "alt-i": [
-        "workspace::SendKeystrokes",
-        "ctrl-i"
-      ]
+      "space p v": "project_panel::Toggle",
+      "space p f": "file_finder::Toggle",
+      "space p s": "workspace::NewSearch",
+      "space p w s": "workspace::NewSearch",
+      "space p l s": "workspace::NewSearch",
+      "space v h": "command_palette::Toggle",
+      "space g s": "git_panel::ToggleFocus",
+      "space l g": "git_panel::ToggleFocus",
+      "space t t": "diagnostics::Deploy",
+      "space t": "diagnostics::DeployCurrentFile",
+      "space t s": "outline_panel::ToggleFocus",
+      "space t e": "diagnostics::DeployCurrentFile",
+      "space t t e": "diagnostics::Deploy",
+      "space c h": "agent::Toggle",
+      "space c i": "assistant::InlineAssist",
+      "space y": ["workspace::SendKeystrokes", "\" + y"],
+      "space shift-y": ["workspace::SendKeystrokes", "\" + shift-y"],
+      "space d": ["workspace::SendKeystrokes", "\" _ d"],
+      "space d d": ["workspace::SendKeystrokes", "\" _ d d"],
+      "space d a": ["workspace::SendKeystrokes", "g g shift-v g c"],
+      "shift-j": ["workspace::SendKeystrokes", "m z shift-j ` z"],
+      "shift-k": "editor::Hover",
+      "= a p": ["workspace::SendKeystrokes", "m a = a p ' a"],
+      "alt-w": ["workspace::SendKeystrokes", "ctrl-w"],
+      "alt-d": ["workspace::SendKeystrokes", "ctrl-d z z"],
+      "alt-u": ["workspace::SendKeystrokes", "ctrl-u z z"],
+      "alt-o": ["workspace::SendKeystrokes", "ctrl-o"],
+      "alt-i": ["workspace::SendKeystrokes", "ctrl-i"],
+      "alt-p": "editor::GoToPreviousDiagnostic",
+      "alt-n": "editor::GoToDiagnostic",
+      "space v s": "project_symbols::Toggle",
+      "space v d": "editor::Hover",
+      "space v f": "editor::ToggleCodeActions",
+      "space v r r": "editor::FindAllReferences",
+      "space v r n": "editor::Rename",
+      "ctrl-j": "editor::GoToDiagnostic",
+      "ctrl-k": "editor::GoToPreviousDiagnostic"
     }
   },
   {
     "context": "Editor && vim_mode == visual && !menu",
     "bindings": {
-      "space p": [
-        "workspace::SendKeystrokes",
-        "\" _ d shift-p"
-      ],
-      "space y": [
-        "workspace::SendKeystrokes",
-        "\" + y"
-      ],
-      "space d": [
-        "workspace::SendKeystrokes",
-        "\" _ d"
-      ],
+      "space p": ["workspace::SendKeystrokes", "\" _ d shift-p"],
+      "space y": ["workspace::SendKeystrokes", "\" + y"],
+      "space d": ["workspace::SendKeystrokes", "\" _ d"],
       "shift-j": "editor::MoveLineDown",
       "shift-k": "editor::MoveLineUp",
-      ">": [
-        "workspace::SendKeystrokes",
-        "> g v"
-      ],
-      "<": [
-        "workspace::SendKeystrokes",
-        "< g v"
-      ]
-    }
-  },
-  {
-    "context": "Editor && vim_mode == insert",
-    "bindings": {
-      "alt-h": [
-        "workspace::SendKeystrokes",
-        "left"
-      ],
-      "alt-j": [
-        "workspace::SendKeystrokes",
-        "down"
-      ],
-      "alt-k": [
-        "workspace::SendKeystrokes",
-        "up"
-      ],
-      "alt-l": [
-        "workspace::SendKeystrokes",
-        "right"
-      ]
-    }
-  },
-  {
-    "context": "Workspace",
-    "bindings": {
-      "space p f": "file_finder::Toggle"
+      ">": ["workspace::SendKeystrokes", "> g v"],
+      "<": ["workspace::SendKeystrokes", "< g v"]
     }
   },
   {
@@ -199,12 +131,6 @@
     }
   },
   {
-    "context": "Workspace",
-    "bindings": {
-      "ctrl-p": null
-    }
-  },
-  {
     "context": "(FileFinder || FileFinder > Picker > Editor)",
     "bindings": {
       "ctrl-p": null
@@ -215,17 +141,6 @@
     "bindings": {
       "ctrl-n": "vim::MenuSelectPrevious"
     }
-  },
-  {
-    "context": "vim_mode == insert",
-    "bindings": {
-      "alt-space": "editor::ShowSignatureHelp"
-    }
-  },
-  {
-    "context": "vim_mode == insert",
-    "bindings": {
-      "ctrl-s": null
-    }
   }
 ]
+

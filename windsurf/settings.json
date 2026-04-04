@@ -1,0 +1,49 @@
+{
+  "cmake.configureOnOpen": true,
+  "code-runner.saveAllFilesBeforeRun": true,
+  "code-runner.runInTerminal": true,
+  "window.menuBarVisibility": "compact",
+  "python.analysis.typeCheckingMode": "standard",
+  "github.copilot.enable": {
+    "*": false,
+  },
+  "supermaven.enable": {
+    "*": true,
+  },
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 2000,
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.startupEditor": "newUntitledFile",
+  "workbench.colorTheme": "Rosé Pine",
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "editor.cursorBlinking": "smooth",
+  "editor.wordWrap": "bounded",
+  "editor.codeActionsOnSave": {
+    "source.addMissingImports.ts": "explicit",
+    "source.organizeImports": "explicit",
+  },
+  "editor.defaultFormatter": null,
+  "editor.formatOnSave": true,
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.rulers": [88],
+  "editor.autoIndentOnPaste": true,
+  "editor.wordWrapColumn": 88,
+  "notebook.defaultFormatter": null,
+  "workbench.editor.showTabs": "single",
+  "keyboard.dispatch": "keyCode",
+  "editor.lineNumbers": "relative",
+  "search.showLineNumbers": true,
+  "chat.viewSessions.orientation": "stacked",
+  "editor.minimap.enabled": false,
+}

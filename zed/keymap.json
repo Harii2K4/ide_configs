@@ -4,10 +4,10 @@
     "bindings": {
       "ctrl-p": "file_finder::Toggle",
       "alt-e": "tab_switcher::Toggle",
-      "alt-t": "terminal_panel::ToggleFocus",
-    },
+      "alt-t": "terminal_panel::Toggle"
+    }
   },
-  
+
   {
     "context": "Editor && vim_mode == insert",
     "bindings": {
@@ -17,7 +17,7 @@
       "alt-l": ["workspace::SendKeystrokes", "right"],
       "alt-space": "editor::ShowSignatureHelp",
       "ctrl-s": null
-    },
+    }
   },
   {
     "context": "VimControl && !menu",
@@ -143,4 +143,3 @@
     }
   }
 ]
-

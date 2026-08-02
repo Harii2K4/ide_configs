@@ -7,14 +7,29 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "cursor_shape": "bar",
+  "show_edit_predictions": false,
+  "languages": {
+    "TypeScript": {
+      "show_edit_predictions": false
+    }
+  },
+  "edit_predictions": {
+    "provider": "zed"
+  },
+  "buffer_font_family": "JetBrainsMono Nerd Font Mono",
   "relative_line_numbers": "enabled",
   "vim_mode": true,
-  "icon_theme": "Material Icon Theme",
+  "icon_theme": "Catppuccin Mocha",
   "ui_font_size": 16,
-  "buffer_font_size": 15,
+  "buffer_font_size": 14.0,
   "theme": {
     "mode": "dark",
     "light": "One Light",
-    "dark": "Catppuccin Mocha",
+    "dark": "Tokyo Night"
   },
+  "project_panel": {
+    "hide_hidden": false,
+    "hide_gitignore": false
+  }
 }

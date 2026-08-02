@@ -3,7 +3,32 @@
     "key": "ctrl+k y",
     "command": "toggleVim"
   },
-
+  {
+    "key": "alt+h",
+    "command": "workbench.action.openEditorAtIndex1"
+  },
+  {
+    "key": "alt+j",
+    "command": "workbench.action.openEditorAtIndex2"
+  },
+  {
+    "key": "alt+k",
+    "command": "workbench.action.openEditorAtIndex3"
+  },
+  {
+    "key": "alt+l",
+    "command": "workbench.action.openEditorAtIndex4"
+  },
+  {
+    "key": "alt+u",
+    "command": "extension.vim_ctrl+u",
+    "when": "editorTextFocus && vim.active && vim.use<C-u> && !inDebugRepl"
+  },
+  {
+    "key": "alt+d",
+    "command": "extension.vim_ctrl+d",
+    "when": "editorTextFocus && vim.active && vim.use<C-d> && !inDebugRepl"
+  },
   {
     "key": "alt+t",
     "command": "workbench.action.terminal.toggleTerminal"
@@ -38,6 +63,26 @@
     "key": "ctrl+shift+l",
     "command": "editor.action.selectHighlights",
     "when": "editorTextFocus"
+  },
+  {
+    "key": "ctrl+shift+b",
+    "command": "workbench.action.toggleAuxiliaryBar"
+  },
+  {
+    "key": "ctrl+alt+b",
+    "command": "-workbench.action.toggleAuxiliaryBar"
+  },
+  {
+    "key": "ctrl+b",
+    "command": "workbench.action.toggleSidebarVisibility"
+  },
+  {
+    "key": "ctrl+b",
+    "command": "-workbench.action.toggleSidebarVisibility"
+  },
+  {
+    "key": "alt+h",
+    "command": "-editor.action.accessibilityHelpOpenHelpLink",
+    "when": "accessibilityHelpIsShown"
   }
 ]
-

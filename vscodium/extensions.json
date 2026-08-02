@@ -1,0 +1,16 @@
+{
+  "recommendations": [
+    "vscodevim.vim",
+    "esbenp.prettier-vscode",
+    "charliermarsh.ruff",
+    "detachhead.basedpyright",
+    "dbaeumer.vscode-eslint",
+    "rust-lang.rust-analyzer",
+    "sumneko.lua",
+    "llvm-vs-code-extensions.vscode-clangd",
+    "timonwong.shellcheck",
+    "bradlc.vscode-tailwindcss",
+    "supermaven.supermaven",
+    "enkia.tokyo-night"
+  ]
+}

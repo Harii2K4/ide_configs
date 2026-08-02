@@ -1,37 +1,43 @@
 [
-    {
-        "key": "alt+t",
-        "command": "workbench.action.terminal.toggleTerminal"
-    },
-    {
-        "key": "escape escape",
-        "command": "workbench.action.focusActiveEditorGroup",
-        "when": "terminalFocus"
-    },
-    {
-        "key": "alt+f",
-        "command": "workbench.action.tasks.runTask",
-        "args": "tmux sessionizer"
-    },
-    {
-        "key": "alt+x",
-        "command": "workbench.action.tasks.runTask",
-        "args": "Python REPL: current file",
-        "when": "editorTextFocus && editorLangId == python"
-    },
-    {
-        "key": "ctrl+down",
-        "command": "editor.action.insertCursorBelow",
-        "when": "editorTextFocus && vim.mode != 'Insert'"
-    },
-    {
-        "key": "ctrl+up",
-        "command": "editor.action.insertCursorAbove",
-        "when": "editorTextFocus && vim.mode != 'Insert'"
-    },
-    {
-        "key": "ctrl+shift+l",
-        "command": "editor.action.selectHighlights",
-        "when": "editorTextFocus"
-    }
+  {
+    "key": "ctrl+k y",
+    "command": "toggleVim"
+  },
+
+  {
+    "key": "alt+t",
+    "command": "workbench.action.terminal.toggleTerminal"
+  },
+  {
+    "key": "escape escape",
+    "command": "workbench.action.focusActiveEditorGroup",
+    "when": "terminalFocus"
+  },
+  {
+    "key": "alt+f",
+    "command": "workbench.action.tasks.runTask",
+    "args": "tmux sessionizer"
+  },
+  {
+    "key": "alt+x",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Python REPL: current file",
+    "when": "editorTextFocus && editorLangId == python"
+  },
+  {
+    "key": "ctrl+down",
+    "command": "editor.action.insertCursorBelow",
+    "when": "editorTextFocus && vim.mode != 'Insert'"
+  },
+  {
+    "key": "ctrl+up",
+    "command": "editor.action.insertCursorAbove",
+    "when": "editorTextFocus && vim.mode != 'Insert'"
+  },
+  {
+    "key": "ctrl+shift+l",
+    "command": "editor.action.selectHighlights",
+    "when": "editorTextFocus"
+  }
 ]
+

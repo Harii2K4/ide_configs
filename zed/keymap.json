@@ -4,10 +4,26 @@
     "bindings": {
       "ctrl-p": "file_finder::Toggle",
       "alt-e": "tab_switcher::Toggle",
-      "alt-t": "terminal_panel::Toggle"
+      "alt-t": "terminal_panel::Toggle",
+      "alt-f": ["task::Spawn", { "task_name": "tmux sessionizer" }],
+      "ctrl-k t": "workspace::OpenInTerminal",
+      "ctrl-k y": "workspace::ToggleVimMode"
     }
   },
-
+  {
+    "context": "Editor && !menu",
+    "bindings": {
+      "ctrl-n": "editor::SelectNext",
+      "ctrl-shift-n": "editor::SelectPrevious",
+      "ctrl-shift-l": "editor::SelectAllMatches",
+      "ctrl-down": "editor::AddSelectionBelow",
+      "ctrl-up": "editor::AddSelectionAbove",
+      "shift-left": "editor::SelectLeft",
+      "shift-right": "editor::SelectRight",
+      "shift-down": "editor::SelectDown",
+      "shift-up": "editor::SelectUp"
+    }
+  },
   {
     "context": "Editor && vim_mode == insert",
     "bindings": {
@@ -16,6 +32,12 @@
       "alt-k": ["workspace::SendKeystrokes", "up"],
       "alt-l": ["workspace::SendKeystrokes", "right"],
       "alt-space": "editor::ShowSignatureHelp",
+      "ctrl-n": "editor::ContextMenuNext",
+      "ctrl-p": "editor::ContextMenuPrevious",
+      "ctrl-space": "editor::ShowCompletions",
+      "ctrl-j": "editor::NextSnippetTabstop",
+      "ctrl-k": "editor::PreviousSnippetTabstop",
+      "ctrl-i": "editor::AcceptNextWordEditPrediction",
       "ctrl-s": null
     }
   },
@@ -34,25 +56,16 @@
   {
     "context": "Pane",
     "bindings": {
-      "alt-h": ["pane::ActivateItem", 0]
-    }
-  },
-  {
-    "context": "Pane",
-    "bindings": {
-      "alt-j": ["pane::ActivateItem", 1]
-    }
-  },
-  {
-    "context": "Pane",
-    "bindings": {
-      "alt-k": ["pane::ActivateItem", 2]
-    }
-  },
-  {
-    "context": "Pane",
-    "bindings": {
-      "alt-l": ["pane::ActivateItem", 3]
+      "alt-h": ["pane::ActivateItem", 0],
+      "alt-j": ["pane::ActivateItem", 1],
+      "alt-k": ["pane::ActivateItem", 2],
+      "alt-l": ["pane::ActivateItem", 3],
+      "ctrl-r q": [
+        "pane::CloseItemsToTheRight",
+        {
+          "close_pinned": false
+        }
+      ]
     }
   },
   {
@@ -62,7 +75,9 @@
       "space p f": "file_finder::Toggle",
       "space p s": "workspace::NewSearch",
       "space p w s": "workspace::NewSearch",
+      "space p shift-w s": "workspace::NewSearch",
       "space p l s": "workspace::NewSearch",
+      "space f f": "file_finder::Toggle",
       "space v h": "command_palette::Toggle",
       "space g s": "git_panel::ToggleFocus",
       "space l g": "git_panel::ToggleFocus",
@@ -73,6 +88,19 @@
       "space t t e": "diagnostics::Deploy",
       "space c h": "agent::Toggle",
       "space c i": "assistant::InlineAssist",
+      "space c u": "theme_selector::Toggle",
+      "space m t": "markdown::OpenPreview",
+      "space m s": "markdown::OpenPreviewToTheSide",
+      "space d f": "editor::ToggleSelectedDiffHunks",
+      "space a": "pane::TogglePinTab",
+      "space s": "buffer_search::DeployReplace",
+      "space shift-h": "editor::SelectLeft",
+      "space shift-l": "editor::SelectRight",
+      "s a": "vim::PushAddSurrounds",
+      "s d": "vim::PushDeleteSurrounds",
+      "s r": "vim::PushChangeSurrounds",
+      "g r": "vim::PushReplaceWithRegister",
+      "g s": "vim::Exchange",
       "space y": ["workspace::SendKeystrokes", "\" + y"],
       "space shift-y": ["workspace::SendKeystrokes", "\" + shift-y"],
       "space d": ["workspace::SendKeystrokes", "\" _ d"],
@@ -88,6 +116,14 @@
       "alt-i": ["workspace::SendKeystrokes", "ctrl-i"],
       "alt-p": "editor::GoToPreviousDiagnostic",
       "alt-n": "editor::GoToDiagnostic",
+      "shift-left": "vim::ResizePaneLeft",
+      "shift-right": "vim::ResizePaneRight",
+      "shift-up": "vim::ResizePaneUp",
+      "shift-down": "vim::ResizePaneDown",
+      "[ h": "editor::GoToPreviousHunk",
+      "] h": "editor::GoToHunk",
+      "[ t": "editor::GoToPreviousDiagnostic",
+      "] t": "editor::GoToDiagnostic",
       "space v s": "project_symbols::Toggle",
       "space v d": "editor::Hover",
       "space v f": "editor::ToggleCodeActions",
@@ -98,11 +134,21 @@
     }
   },
   {
+    "context": "Editor && vim_mode == normal && extension == py",
+    "bindings": {
+      "alt-x": ["task::Spawn", { "task_name": "Python REPL: current file" }]
+    }
+  },
+  {
     "context": "Editor && vim_mode == visual && !menu",
     "bindings": {
       "space p": ["workspace::SendKeystrokes", "\" _ d shift-p"],
       "space y": ["workspace::SendKeystrokes", "\" + y"],
       "space d": ["workspace::SendKeystrokes", "\" _ d"],
+      "space shift-h": "editor::SelectLeft",
+      "space shift-l": "editor::SelectRight",
+      "s a": "vim::PushAddSurrounds",
+      "g s": "vim::Exchange",
       "shift-j": "editor::MoveLineDown",
       "shift-k": "editor::MoveLineUp",
       ">": ["workspace::SendKeystrokes", "> g v"],
@@ -110,24 +156,9 @@
     }
   },
   {
+    "context": "Terminal",
     "bindings": {
-      "ctrl-k y": "workspace::ToggleVimMode"
-    }
-  },
-  {
-    "context": "Pane",
-    "bindings": {
-      "ctrl-r q": [
-        "pane::CloseItemsToTheRight",
-        {
-          "close_pinned": false
-        }
-      ]
-    }
-  },
-  {
-    "bindings": {
-      "ctrl-k t": "workspace::OpenInTerminal"
+      "escape escape": "terminal::ToggleViMode"
     }
   },
   {
@@ -137,9 +168,15 @@
     }
   },
   {
-    "context": "(ProjectPanel && not_editing)",
+    "context": "ProjectPanel && not_editing",
     "bindings": {
       "ctrl-n": "vim::MenuSelectPrevious"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "alt-t": null
     }
   }
 ]
